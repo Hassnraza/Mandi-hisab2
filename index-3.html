@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منڈی حساب – پھل اور سبزی کا خرید و فروخت سافٹ ویئر</title>
+<meta name="claude:search" content="اردو زبان میں پھل اور سبزی فروشوں کے لیے خرید و فروخت، اسٹاک، ادھار اور روزانہ رپورٹ کا سافٹ ویئر۔ بل بنائیں، خریداری درج کریں، اسٹاک اور بقایا دیکھیں۔ سبز اور سفید پروفیشنل ڈیزائن، POS یا دکان کے حساب کتاب کی ایپ جیسا۔">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f8a3b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f7f2;--card:#fff;--tx:#1b2a1d;--mu:#667a69;--pr:#1f8a3b;--pr2:#e8f5ea;--rd:#c62828;--bd:#dbe6db;--am:#e08a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a11;--card:#172419;--tx:#e6f0e7;--mu:#8fa592;--pr:#4cc46a;--pr2:#1d3322;--rd:#ef6b6b;--bd:#27402b;--am:#f0b040}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a11;--card:#172419;--tx:#e6f0e7;--mu:#8fa592;--pr:#4cc46a;--pr2:#1d3322;--rd:#ef6b6b;--bd:#27402b;--am:#f0b040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.8 "Noto Naskh Arabic",Tahoma,serif}
+header{background:var(--pr);color:#fff;padding:14px 18px;font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+header small{font-size:13px;font-weight:400;opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{flex:1;min-width:84px;border:0;background:none;color:var(--mu);padding:8px 10px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--pr2);color:var(--pr)}
+main{max-width:980px;margin:auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.st b{display:block;font-size:22px;color:var(--pr)}.st span{color:var(--mu);font-size:14px}
+.st.r b{color:var(--rd)}.st.a b{color:var(--am)}
+h3{margin:0 0 10px;font-size:18px}
+label{font-size:14px;color:var(--mu);display:block}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:grid;grid-template-columns:2fr 1fr 1.1fr 1fr 1fr 34px;gap:6px;margin-bottom:6px;align-items:center}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.btn{border:0;background:var(--pr);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.btn.o{background:var(--pr2);color:var(--pr)}.x{border:0;background:none;color:var(--rd);font-size:20px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.tot big{font-size:24px;color:var(--pr);font-weight:700}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:600}
+.tag{padding:1px 10px;border-radius:20px;font-size:13px}.s{background:var(--pr2);color:var(--pr)}.p{background:#fff1d6;color:#9a5b00}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px}.bars div{flex:1;text-align:center;font-size:12px;color:var(--mu)}
+.bars i{display:block;background:var(--pr);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:3px}
+.low{color:var(--rd);font-weight:700}.empty{text-align:center;color:var(--mu);padding:20px}
+@media(max-width:560px){.row{grid-template-columns:1fr 1fr 1fr 30px}.row .nm{grid-column:1/-1}.row .ln{display:none}}
+</style>
+</head>
+<body>
+<header><span>🍎 منڈی حساب <small>پھل و سبزی خرید و فروخت</small></span><small id="dt"></small></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const $=(s,e=document)=>e.querySelector(s),fmt=n=>Math.round(n).toLocaleString('en-US');
+let S={tx:[]},tab='dash',type='sale',rows=[{}],flt='all';
+try{S=JSON.parse(localStorage.getItem('mandi')||'{"tx":[]}')}catch(e){}
+const save=()=>{try{localStorage.setItem('mandi',JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+const tabs=[['dash','📊 ڈیش بورڈ'],['sale','🧾 فروخت'],['purchase','🚚 خریداری'],['stock','📦 اسٹاک'],['rec','📒 ریکارڈ'],['bk','💾 بیک اپ']];
+$('#dt').textContent=new Date().toLocaleDateString('ur-PK');
+const total=t=>t.items.reduce((a,i)=>a+i.q*i.r,0);
+const UN=['کلو','من','بوری','پیٹی','کریٹ','درجن'];
+const K=i=>{const u=i.u||'کلو';return u=='کلو'||u=='من'?[i.n,'کلو',u=='من'?40:1]:[i.n+' ('+u+')',u,1]};
+function stock(){const m={};S.tx.forEach(t=>t.items.forEach(i=>{const[k,u,f]=K(i);m[k]=m[k]||{b:0,s:0,bc:0,u};const q=i.q*f;if(t.type=='purchase'){m[k].b+=q;m[k].bc+=i.q*i.r}else m[k].s+=q}));return m}
+function nav(){$('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${(tab==k)?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
+function go(k){tab=k;if(k=='sale'||k=='purchase'){type=k;rows=[{}]}nav();render()}
+function render(){({dash,sale:form,purchase:form,stock:stockV,rec,bk}[tab])()}
+function dash(){
+ const t=today(),d=S.tx.filter(x=>x.date==t),sum=(a,ty)=>a.filter(x=>x.type==ty).reduce((s,x)=>s+total(x),0);
+ const st=stock();let sv=0;for(const k in st){const q=st[k].b-st[k].s;if(st[k].b)sv+=q*(st[k].bc/st[k].b)}
+ const rec=S.tx.filter(x=>x.type=='sale').reduce((s,x)=>s+total(x)-x.paid,0),pay=S.tx.filter(x=>x.type=='purchase').reduce((s,x)=>s+total(x)-x.paid,0);
+ const days=[...Array(7)].map((_,i)=>{const dd=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return[dd.slice(5),sum(S.tx.filter(x=>x.date==dd),'sale')]}),mx=Math.max(1,...days.map(x=>x[1]));
+ $('#app').innerHTML=`${warn()}<div class="grid"><div class="card st"><span>آج کی فروخت</span><b>${fmt(sum(d,'sale'))}</b></div><div class="card st a"><span>آج کی خریداری</span><b>${fmt(sum(d,'purchase'))}</b></div><div class="card st"><span>اسٹاک کی مالیت</span><b>${fmt(sv)}</b></div><div class="card st"><span>وصول طلب (گاہکوں سے)</span><b>${fmt(rec)}</b></div><div class="card st r"><span>ادا کرنا ہے (آڑھتی کو)</span><b>${fmt(pay)}</b></div></div>
+ <div class="card"><h3>پچھلے 7 دن کی فروخت (روپے)</h3><div class="bars">${days.map(x=>`<div><i style="height:${x[1]/mx*100}px"></i>${fmt(x[1])}<br>${x[0]}</div>`).join('')}</div></div>
+ <p class="empty">${S.tx.length?'':'شروع کرنے کے لیے پہلے "خریداری" میں مال درج کریں، پھر "فروخت" میں بل بنائیں۔'}</p>`}
+function form(){
+ const names=[...new Set(S.tx.flatMap(t=>t.items.map(i=>i.n)))],p=type=='sale';
+ $('#app').innerHTML=`<div class="card"><h3>${p?'نیا فروخت بل':'نئی خریداری'}</h3>
+ <div class="f2"><div><label>${p?'گاہک کا نام':'آڑھتی / سپلائر'}</label><input id="pt" placeholder="${p?'نقد گاہک':'نام'}"></div><div><label>تاریخ</label><input type="date" id="d" value="${today()}"></div></div>
+ <datalist id="nl">${names.map(n=>`<option>${n}</option>`).join('')}</datalist>
+ <div id="rw"></div><button class="btn o" onclick="rows.push({});rr()">+ آئٹم شامل کریں</button>
+ <div class="f2" style="margin-top:12px"><div><label>ادا شدہ رقم (روپے)</label><input type="number" id="pd" oninput="tt()" placeholder="خالی = پوری رقم"></div></div>
+ <div class="tot"><div>کل رقم: <big id="tl">0</big> &nbsp; بقایا: <b id="bq" style="color:var(--rd)">0</b></div><button class="btn" onclick="sv()">محفوظ کریں ✔</button></div></div>`;rr()}
+function rr(){$('#rw').innerHTML=rows.map((r,i)=>`<div class="row"><div class="nm"><input list="nl" placeholder="آئٹم (آم، ٹماٹر…)" value="${r.n||''}" oninput="rows[${i}].n=this.value"></div><input type="number" placeholder="مقدار" value="${r.q||''}" oninput="rows[${i}].q=+this.value;tt()"><select onchange="rows[${i}].u=this.value">${UN.map(u=>`<option ${(r.u||'کلو')==u?'selected':''}>${u}</option>`).join('')}</select><input type="number" placeholder="ریٹ/یونٹ" value="${r.r||''}" oninput="rows[${i}].r=+this.value;tt()"><span class="ln" id="l${i}">${fmt((r.q||0)*(r.r||0))}</span><button class="x" onclick="rows.splice(${i},1);if(!rows.length)rows=[{}];rr()">×</button></div>`).join('');tt()}
+function tt(){let s=0;rows.forEach((r,i)=>{const v=(r.q||0)*(r.r||0);s+=v;const e=$('#l'+i);if(e)e.textContent=fmt(v)});$('#tl').textContent=fmt(s);const p=$('#pd').value;$('#bq').textContent=fmt(s-(p===''?s:+p))}
+function sv(){
+ const it=rows.filter(r=>r.n&&r.q>0&&r.r>=0).map(r=>({n:r.n.trim(),q:r.q,r:r.r,u:r.u||'کلو'}));
+ if(!it.length)return alert2('کم از کم ایک آئٹم مکمل درج کریں');
+ if(type=='sale'){const st=stock();for(const i of it){const[k,,f]=K(i),a=st[k]?st[k].b-st[k].s:0;if(i.q*f>a&&!confirm(`${i.n} کا اسٹاک صرف ${fmt(a)} ${st[k]?st[k].u:'کلو'} ہے۔ پھر بھی محفوظ کریں؟`))return}}
+ const t={id:Date.now(),type,date:$('#d').value,party:$('#pt').value||(type=='sale'?'نقد گاہک':'نامعلوم'),items:it,paid:0};
+ const p=$('#pd').value;t.paid=p===''?total(t):+p;S.tx.push(t);save();alert2('✔ محفوظ ہو گیا');rows=[{}];form()}
+function alert2(m,ms=2200){const e=document.createElement('div');e.textContent=m;e.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:10px;z-index:9';document.body.append(e);setTimeout(()=>e.remove(),ms)}
+function stockV(){
+ const st=stock(),k=Object.keys(st);
+ $('#app').innerHTML=`<div class="card"><h3>موجودہ اسٹاک</h3><div class="tw"><table><tr><th>آئٹم</th><th>خریدا</th><th>بیچا</th><th>باقی</th><th>اوسط ریٹ/یونٹ</th><th>مالیت</th></tr>${k.map(n=>{const x=st[n],q=x.b-x.s,a=x.b?x.bc/x.b:0;return`<tr><td><b>${n}</b></td><td>${fmt(x.b)} ${x.u}</td><td>${fmt(x.s)} ${x.u}</td><td class="${q<10?'low':''}">${fmt(q)} ${x.u}${x.u=='کلو'?` <small>(${(q/40).toFixed(1)} من)</small>`:''}${q<10?' ⚠':''}</td><td>${fmt(a)}</td><td>${fmt(q*a)}</td></tr>`}).join('')||'<tr><td colspan=6 class="empty">ابھی کوئی اسٹاک نہیں</td></tr>'}</table></div></div>`}
+function rec(){
+ const l=S.tx.filter(x=>flt=='all'||x.type==flt).sort((a,b)=>b.id-a.id);
+ $('#app').innerHTML=`<div class="card"><h3>ریکارڈ و کھاتہ</h3><div class="f2"><select onchange="flt=this.value;rec()"><option value="all" ${flt=='all'?'selected':''}>سب</option><option value="sale" ${flt=='sale'?'selected':''}>صرف فروخت</option><option value="purchase" ${flt=='purchase'?'selected':''}>صرف خریداری</option></select></div><div class="tw"><table><tr><th>تاریخ</th><th>قسم</th><th>نام</th><th>تفصیل</th><th>کل</th><th>بقایا</th><th></th></tr>${l.map(t=>`<tr><td>${t.date}</td><td><span class="tag ${t.type=='sale'?'s':'p'}">${t.type=='sale'?'فروخت':'خریداری'}</span></td><td>${t.party}</td><td>${t.items.map(i=>i.n+' '+i.q+' '+(i.u||'کلو')).join('، ')}</td><td>${fmt(total(t))}</td><td class="${total(t)-t.paid>0?'low':''}">${fmt(total(t)-t.paid)}</td><td><button class="x" onclick="del(${t.id})">🗑</button></td></tr>`).join('')||'<tr><td colspan=7 class="empty">کوئی ریکارڈ نہیں</td></tr>'}</table></div></div>`}
+function del(id){if(confirm('یہ اندراج حذف کریں؟')){S.tx=S.tx.filter(x=>x.id!=id);save();rec()}}
+
+const lb=()=>{try{return +localStorage.getItem('mandi_bk')||0}catch(e){return 0}};
+function warn(){const d=(Date.now()-lb())/864e5;if(!S.tx.length||d<7)return'';return`<div class="card" style="border-color:var(--am);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>⚠ ${lb()?'آخری بیک اپ '+Math.floor(d)+' دن پہلے لیا تھا۔':'ابھی تک بیک اپ نہیں لیا۔'} ڈیٹا محفوظ رکھنے کے لیے بیک اپ لیں۔</span><button class="btn" onclick="go('bk')">💾 بیک اپ</button></div>`}
+function blob(){return new Blob([JSON.stringify({app:'mandi',v:1,date:new Date().toISOString(),tx:S.tx})],{type:'application/json'})}
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(blob());a.download='mandi-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();try{localStorage.setItem('mandi_bk',Date.now())}catch(e){}bk()}
+async function shr(){const f=new File([blob()],'mandi-backup-'+today()+'.json',{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'منڈی حساب بیک اپ'});try{localStorage.setItem('mandi_bk',Date.now())}catch(e){}bk()}else alert2('اس ڈیوائس پر شیئر دستیاب نہیں، ڈاؤن لوڈ استعمال کریں',3500)}catch(e){}}
+function rs(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.tx))throw 0;if(!confirm(`فائل میں ${d.tx.length} اندراجات ہیں۔ موجودہ ڈیٹا کی جگہ یہ لگا دیں؟`))return;S.tx=d.tx;save();alert2('✔ ڈیٹا بحال ہو گیا');bk()}catch(e){alert2('فائل درست نہیں ہے',3500)}};r.readAsText(f)}
+function bk(){
+ const t=lb();
+ $('#app').innerHTML=`<div class="card"><h3>💾 بیک اپ اور ڈیٹا کی حفاظت</h3>
+ <p>کل اندراجات: <b>${S.tx.length}</b><br>آخری بیک اپ: <b>${t?new Date(t).toLocaleDateString('ur-PK'):'ابھی تک نہیں'}</b><br>مستقل اسٹوریج: <b id="ps">…</b></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="dl()">⬇ بیک اپ فائل ڈاؤن لوڈ کریں</button><button class="btn o" onclick="shr()">📤 واٹس ایپ / شیئر</button></div>
+ <h3 style="margin-top:18px">ڈیٹا بحال کریں</h3><input type="file" accept=".json,application/json" onchange="rs(this.files[0])">
+ <p style="color:var(--mu);font-size:14px">نصیحت: ہفتے میں ایک بار بیک اپ لے کر واٹس ایپ یا گوگل ڈرائیو پر رکھیں۔ نیا فون لینے یا براؤزر کا ڈیٹا صاف کرنے کے بعد یہی فائل اوپر سے بحال کر لیں۔</p></div>`;
+ try{navigator.storage.persisted().then(p=>{const e=$('#ps');if(e)e.textContent=p?'فعال ✔':'براؤزر کی مرضی پر (خود مٹ سکتا ہے)'})}catch(e){const x=$('#ps');if(x)x.textContent='معلوم نہیں'}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+nav();render();
+</script>
+</body>
+</html>
